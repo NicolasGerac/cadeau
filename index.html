@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#a3122f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Un cadeau pour toi</title>
+<meta name="claude:search" content="Petit site mobile en trois écrans. On ouvre un cadeau qui révèle un bouquet de roses animé avec un message en créole et un bouton pour enregistrer une image du bouquet, puis un dernier écran avec une phrase seule. Plein écran, boutons fixés en bas, style rouge cerise et rose, en français et créole réunionnais.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan : page plein écran pour téléphone, 3 écrans. Haut rouge cerise avec l'illustration, boutons fixés en bas (zone du pouce). */
+:root{color-scheme:light dark;--red:#a3122f;--red2:#c81d45;--bg:light-dark(#fff6f4,#1d0c10);--ink:light-dark(#2a0a12,#fbe9ec);--mute:light-dark(#7a4a54,#c49aa3);--line:light-dark(#f1d4d9,#3d1a22);--pink:#ff5c8a;--top:env(safe-area-inset-top);--bot:env(safe-area-inset-bottom)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;overscroll-behavior:none}
+h1,h2{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,a{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{position:relative;height:100dvh;width:100%;margin:0 auto;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+/* Sur ordinateur, on garde un format téléphone au centre */
+@media (min-width:600px){body{background:#2a0a12;display:grid;place-items:center}.app{width:390px;height:min(844px,100dvh - 40px);border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.5)}}
+.dots{position:absolute;z-index:3;top:calc(var(--top) + 14px);left:0;right:0;display:flex;gap:6px;justify-content:center;transition:opacity .4s}
+.dots i{width:22px;height:4px;border-radius:4px;background:rgba(255,255,255,.35);transition:background .3s}
+.dots i.on{background:#fff}
+.dots.off{opacity:0}
+.step{display:none;flex:1;flex-direction:column;min-height:0;animation:in .4s ease}
+.step.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.hero{position:relative;overflow:hidden;flex:1;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 90% at 50% 0%,var(--red2),var(--red));color:#fff;padding:calc(var(--top) + 44px) 24px 28px;border-radius:0 0 40px 40px;text-align:center}
+.hero h1{font-size:clamp(34px,10vw,44px)}
+.hero p{margin:8px 0 0;opacity:.85}
+.actions{flex:none;padding:20px 20px calc(var(--bot) + 16px);display:grid;gap:10px;background:var(--bg)}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:999px;font-weight:600;font-size:17px;text-decoration:none;transition:transform .15s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.main{background:linear-gradient(180deg,#2a0a12,#4a0f1e);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .main{background:var(--pink);color:#2a0a12}}
+:root[data-theme=dark] .main{background:var(--pink);color:#2a0a12}
+.ghost{background:transparent;border:1.5px solid var(--line)}
+</style>
+
+<main class="app" id="app">
+  <div class="dots" id="dots"><i></i><i></i><i></i></div>
+
+  <!-- 0. Le cadeau -->
+  <style>
+  .gift{width:min(62vw,230px);margin:0 auto 26px;display:block;animation:float 3s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-8px)}}
+  .lid{transform-box:fill-box;transform-origin:center bottom;transition:transform .6s cubic-bezier(.3,1.4,.5,1),opacity .6s}
+  .gift.open{animation:shake .35s}
+  .gift.open .lid{transform:translate(30px,-60px) rotate(25deg);opacity:0}
+  @keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+  </style>
+  <section class="step on" data-step="0">
+    <div class="hero">
+      <svg class="gift" id="gift" viewBox="0 0 200 170" aria-hidden="true">
+        <rect x="34" y="86" width="132" height="78" rx="10" fill="#ffd0dc"/>
+        <rect x="90" y="86" width="20" height="78" fill="#e01e4f"/>
+        <g class="lid">
+          <path d="M100 52C88 30 62 22 58 38c-4 15 22 18 42 14zM100 52c12-22 38-30 42-14 4 15-22 18-42 14z" fill="none" stroke="#ffd0dc" stroke-width="9" stroke-linejoin="round"/>
+          <rect x="24" y="54" width="152" height="38" rx="10" fill="#ffb3c6"/>
+          <rect x="90" y="54" width="20" height="38" fill="#e01e4f"/>
+          <circle cx="100" cy="52" r="10" fill="#e01e4f"/>
+        </g>
+      </svg>
+      <h1>Tu as reçu un cadeau</h1>
+      <p>De la part de <b id="from"></b></p>
+    </div>
+    <div class="actions">
+      <button class="btn main" id="openGift">Ouvrir le cadeau</button>
+    </div>
+  </section>
+
+  <!-- 1. Le bouquet -->
+  <style>
+  .bq{width:min(58vw,230px);max-height:38dvh;margin:0 auto 14px;display:block;overflow:visible;animation:rise .9s cubic-bezier(.2,1.3,.4,1) both}
+  .bq use{transform-box:fill-box;transform-origin:center;animation:pop .5s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(.45s + var(--i)*.09s)}
+  @keyframes rise{from{transform:translateY(60px) scale(.6);opacity:0}}
+  @keyframes pop{from{transform:scale(0) rotate(-40deg)}}
+  .petal{position:absolute;top:-20px;width:12px;height:16px;border-radius:70% 0 70% 0;background:#ff8fab;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{to{transform:translate(40px,110dvh) rotate(540deg)}}
+  .msg{font-size:clamp(24px,7vw,30px);line-height:1.15;max-width:22ch;margin:0 auto}
+  .sig{font-style:italic}
+  </style>
+  <section class="step" data-step="1">
+    <div class="hero">
+      <div id="petals" aria-hidden="true"></div>
+      <svg class="bq" viewBox="0 0 200 215" role="img" aria-label="Un bouquet de roses">
+        <defs>
+          <symbol id="rose" viewBox="-20 -20 40 40" overflow="visible">
+            <circle r="19" fill="#e8264f"/>
+            <path d="M-15 3a15 15 0 0 0 30 0M-17-6a17 17 0 0 1 12-12M17-6A17 17 0 0 0 5-18" fill="none" stroke="#a80d33" stroke-width="2.4" stroke-linecap="round"/>
+            <circle r="10.5" fill="#c8173f"/>
+            <path d="M-6-1a6 6 0 0 1 12 0 4 4 0 0 1-8 0 2 2 0 0 1 4 0" fill="none" stroke="#7e0a26" stroke-width="2" stroke-linecap="round"/>
+          </symbol>
+        </defs>
+        <!-- papier de fond -->
+        <path d="M40 120 18 52l58 46zM160 120l22-68-58 46z" fill="#ffd0dc"/>
+        <!-- feuilles -->
+        <g fill="#2f8f4e">
+          <ellipse cx="40" cy="92" rx="16" ry="6" transform="rotate(-35 40 92)"/>
+          <ellipse cx="160" cy="92" rx="16" ry="6" transform="rotate(35 160 92)"/>
+          <ellipse cx="100" cy="30" rx="6" ry="14"/>
+          <ellipse cx="58" cy="50" rx="14" ry="6" transform="rotate(-50 58 50)"/>
+          <ellipse cx="142" cy="50" rx="14" ry="6" transform="rotate(50 142 50)"/>
+        </g>
+        <!-- roses -->
+        <use href="#rose" x="60" y="36" width="40" height="40" style="--i:0"/>
+        <use href="#rose" x="100" y="36" width="40" height="40" style="--i:1"/>
+        <use href="#rose" x="40" y="62" width="40" height="40" style="--i:2"/>
+        <use href="#rose" x="80" y="56" width="40" height="40" style="--i:3"/>
+        <use href="#rose" x="120" y="62" width="40" height="40" style="--i:4"/>
+        <use href="#rose" x="58" y="86" width="40" height="40" style="--i:5"/>
+        <use href="#rose" x="102" y="86" width="40" height="40" style="--i:6"/>
+        <!-- gypsophile -->
+        <g fill="#fff"><circle cx="36" cy="58" r="3"/><circle cx="164" cy="60" r="3"/><circle cx="80" cy="30" r="2.5"/><circle cx="124" cy="28" r="2.5"/><circle cx="30" cy="84" r="2.5"/><circle cx="172" cy="84" r="2.5"/></g>
+        <!-- papier devant -->
+        <path d="M44 114h112l-42 98H86z" fill="#ffb3c6"/>
+        <path d="M100 114v98M72 114l16 98M128 114l-16 98" stroke="#f59ab1" stroke-width="1.5" fill="none"/>
+        <!-- nœud -->
+        <g fill="#e01e4f">
+          <path d="M100 172c-10-12-30-14-28-2 2 10 18 6 28 2zM100 172c10-12 30-14 28-2-2 10-18 6-28 2z"/>
+          <path d="M98 174l-12 24 6-2 4 6 6-26zM102 174l12 24-6-2-4 6-6-26z"/>
+          <circle cx="100" cy="172" r="6"/>
+        </g>
+      </svg>
+      <h2 class="msg" id="msg"></h2>
+      <p class="sig">— <span id="sig"></span></p>
+    </div>
+    <div class="actions">
+      <button class="btn main" id="snap">Capture d'écran</button>
+      <button class="btn ghost" id="skip">Mapalak le crapture d'écran</button>
+    </div>
+  </section>
+
+  <!-- 2. Le mot de la fin -->
+  <style>
+  .end .hero{border-radius:0;padding-bottom:calc(var(--bot) + 28px)}
+  .last{font-size:clamp(32px,9.5vw,42px);line-height:1.12;max-width:16ch;margin:0 auto;animation:fade 1.6s .3s ease both}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}}
+  </style>
+  <section class="step end" data-step="2">
+    <div class="hero">
+      <h1 class="last" id="last"></h1>
+    </div>
+  </section>
+
+  <!-- Feuille qui montre l'image du bouquet à enregistrer -->
+  <style>
+  .sheet{position:absolute;inset:0;z-index:6;background:rgba(20,0,6,.7);display:flex;align-items:flex-end}
+  .sheet[hidden]{display:none}
+  .panel{width:100%;background:var(--bg);border-radius:28px 28px 0 0;padding:20px 20px calc(var(--bot) + 16px);display:grid;gap:10px;text-align:center;animation:up .3s ease}
+  @keyframes up{from{transform:translateY(100%)}}
+  .panel img{display:block;max-width:100%;max-height:52dvh;margin:0 auto;border-radius:18px;-webkit-touch-callout:default}
+  .panel p{margin:4px 0;font-size:14px;color:var(--mute)}
+  #confetti{position:absolute;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+  </style>
+  <div class="sheet" id="sheet" hidden>
+    <div class="panel">
+      <img id="shotImg" alt="Ton bouquet de roses avec le message">
+      <p>Appuie longuement sur l'image pour l'enregistrer dans ta galerie.</p>
+      <a class="btn main" id="dl" download="bouquet-de-roses.png">Télécharger l'image</a>
+      <button class="btn ghost" id="closeSheet">Fermer</button>
+    </div>
+  </div>
+
+  <canvas id="confetti"></canvas>
+</main>
+
+<script>
+{
+/* ====== À PERSONNALISER ====== */
+const CONFIG = {
+  de: "Monsieur Pêche",
+  message: "Tiens mi aboiera pas po ou mais mi gagne offre un bouquet virtuel en attendant",
+  fin: "En espérant mi nora l'occasion offre un vrai"
+};
+/* ============================== */
+
+const $ = id => document.getElementById(id);
+const app = $("app");
+const steps = [...document.querySelectorAll(".step")];
+const dots = [...$("dots").children];
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const buzz = ms => { try{ navigator.vibrate?.(ms); }catch{} };
+let state = {step:0};
+let shot = null, shotP = null;
+
+$("from").textContent = CONFIG.de;
+$("msg").textContent = CONFIG.message;
+$("sig").textContent = CONFIG.de;
+$("last").textContent = CONFIG.fin;
+
+function show(n){
+  state.step = n;
+  steps.forEach((s,i)=>s.classList.toggle("on", i===n));
+  dots.forEach((d,i)=>d.classList.toggle("on", i<=n));
+  $("dots").classList.toggle("off", n===2);
+  if(n===1 && !shot) shotP = makeShot().catch(()=>null);
+}
+
+/* --- Ouverture du cadeau : le couvercle s'envole, puis le bouquet apparaît --- */
+$("openGift").addEventListener("click", ()=>{
+  buzz([15,30,15]);
+  $("gift").classList.add("open");
+  setTimeout(()=>{ show(1); burst(); }, calm ? 0 : 650);
+});
+$("petals").innerHTML = calm ? "" : Array.from({length:10},(_,i)=>
+  `<i class="petal" style="left:${(i*37)%100}%;animation-duration:${5+(i%4)}s;animation-delay:${(i*0.7)%5}s"></i>`).join("");
+
+/* --- Image du bouquet à enregistrer --- */
+function wrap(g, text, max){
+  const out = []; let line = "";
+  for(const w of text.split(" ")){
+    const t = line ? line + " " + w : w;
+    if(g.measureText(t).width > max && line){ out.push(line); line = w; } else line = t;
+  }
+  if(line) out.push(line);
+  return out;
+}
+async function makeShot(){
+  const W = 1080, H = 1350, c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+  const bg = g.createRadialGradient(W/2, 0, 0, W/2, 0, H*1.1);
+  bg.addColorStop(0, "#c81d45"); bg.addColorStop(1, "#a3122f");
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.fillStyle = "rgba(255,143,171,.8)";
+  [[120,160,20],[930,230,-30],[150,880,40],[960,980,10],[560,90,60],[90,1240,-20],[1000,620,30],[700,1270,15]].forEach(([x,y,r])=>{
+    g.save(); g.translate(x,y); g.rotate(r*Math.PI/180); g.beginPath(); g.ellipse(0,0,14,22,0,0,Math.PI*2); g.fill(); g.restore();
+  });
+  const svg = document.querySelector(".bq").cloneNode(true);
+  svg.removeAttribute("class");
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svg.setAttribute("width", "400"); svg.setAttribute("height", "430");
+  const img = new Image();
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  await img.decode();
+  const bw = 580, bh = bw*215/200, top = 130;
+  g.drawImage(img, (W-bw)/2, top, bw, bh);
+  try{ await document.fonts.load('64px "DM Serif Display"'); }catch{}
+  g.fillStyle = "#fff"; g.textAlign = "center";
+  g.font = '64px "DM Serif Display", Georgia, serif';
+  let y = top + bh + 100;
+  wrap(g, CONFIG.message, W - 180).forEach(l=>{ g.fillText(l, W/2, y); y += 76; });
+  g.font = 'italic 38px Inter, system-ui, sans-serif'; g.globalAlpha = .85;
+  g.fillText("— " + CONFIG.de, W/2, y + 24); g.globalAlpha = 1;
+  const blob = await new Promise(r=>c.toBlob(r, "image/png"));
+  shot = {blob, url: URL.createObjectURL(blob)};
+  return shot;
+}
+function snapDone(){ $("skip").textContent = "Continuer"; }
+$("snap").addEventListener("click", async ()=>{
+  buzz(15);
+  if(!shot) await (shotP || (shotP = makeShot().catch(()=>null)));
+  if(!shot) return;
+  const file = new File([shot.blob], "bouquet-de-roses.png", {type:"image/png"});
+  if(navigator.canShare?.({files:[file]})){
+    try{ await navigator.share({files:[file]}); snapDone(); return; }
+    catch(e){ if(e.name === "AbortError") return; }
+  }
+  $("shotImg").src = shot.url; $("dl").href = shot.url;
+  $("sheet").hidden = false;
+});
+$("closeSheet").addEventListener("click", ()=>{ $("sheet").hidden = true; snapDone(); });
+$("skip").addEventListener("click", ()=>{ buzz(10); show(2); });
+
+/* --- Confettis --- */
+const cv = $("confetti"), cx = cv.getContext("2d");
+let parts = [], raf = null;
+function burst(){
+  if(calm) return;
+  const r = cv.getBoundingClientRect(), k = devicePixelRatio;
+  cv.width = r.width*k; cv.height = r.height*k;
+  const cols = ["#ff5c8a","#e01e4f","#ffd0dc","#ffb703","#ffffff"];
+  for(let i=0;i<110;i++) parts.push({x:cv.width/2, y:cv.height*.3, vx:(Math.random()-.5)*12*k, vy:(-Math.random()*12-4)*k, s:(4+Math.random()*6)*k, c:cols[i%cols.length], a:Math.random()*6, heart:i%4===0});
+  if(!raf) tick();
+}
+function heart(x,y,s){ cx.beginPath(); cx.moveTo(x,y+s*.3); cx.bezierCurveTo(x,y,x-s,y,x-s,y+s*.35); cx.bezierCurveTo(x-s,y+s*.8,x,y+s,x,y+s*1.2); cx.bezierCurveTo(x,y+s,x+s,y+s*.8,x+s,y+s*.35); cx.bezierCurveTo(x+s,y,x,y,x,y+s*.3); cx.fill(); }
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts.forEach(p=>{ p.vy += .35*devicePixelRatio; p.x += p.vx; p.y += p.vy; p.vx *= .99; p.a += .1;
+    cx.fillStyle = p.c; cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a);
+    p.heart ? heart(0,0,p.s*.7) : cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); });
+  parts = parts.filter(p=>p.y < cv.height+40);
+  raf = parts.length ? requestAnimationFrame(tick) : null;
+}
+
+/* --- Garde l'écran en cas de rechargement --- */
+const hot = window.claude?.hot;
+hot?.snapshot(()=>state);
+function start(d){ if(d && typeof d.step==="number" && d.step < steps.length) show(d.step); }
+hot?.ready ? hot.ready(start) : start(hot?.data);
+}
+</script>
+</body>
+</html>
